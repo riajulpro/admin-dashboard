@@ -1,6 +1,7 @@
 "use client";
 
 import { signIn } from "next-auth/react";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function LoginPage() {
@@ -54,6 +55,13 @@ export default function LoginPage() {
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>
+
+        <p className="text-sm text-center">
+          {`Don't have an account? `}
+          <Link href="/register" className="underline">
+            Create an account
+          </Link>
+        </p>
       </form>
     </div>
   );
