@@ -17,6 +17,7 @@ export default function LoginPage() {
       email,
       password,
       callbackUrl: "/dashboard",
+      error: "/login",
     });
 
     setLoading(false);

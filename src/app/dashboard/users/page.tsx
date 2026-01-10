@@ -7,8 +7,23 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { getFullUri } from "@/utils/get-full-uri";
 
-export default function UsersPage() {
+interface IUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}
+
+export default async function UsersPage() {
+  const uri = getFullUri("/users");
+  const response = await fetch(uri, {
+    method: "GET",
+    cache: "no-store",
+  });
+  const users = await response.json();
+
   return (
     <div className="bg-background p-6 rounded-lg border">
       <h1 className="text-xl font-semibold mb-4">Users</h1>
@@ -24,16 +39,18 @@ export default function UsersPage() {
         </TableHeader>
 
         <TableBody>
-          <TableRow>
-            <TableCell>Admin User</TableCell>
-            <TableCell>admin@example.com</TableCell>
-            <TableCell>admin</TableCell>
-            <TableCell className="text-right">
-              <Button size="sm" variant="outline">
-                Edit
-              </Button>
-            </TableCell>
-          </TableRow>
+          {users?.data?.map((user: IUser) => (
+            <TableRow key={user.id}>
+              <TableCell>{user.name}</TableCell>
+              <TableCell>{user.email}</TableCell>
+              <TableCell>{user.role}</TableCell>
+              <TableCell className="text-right">
+                <Button variant="ghost" size="sm">
+                  Edit
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </div>

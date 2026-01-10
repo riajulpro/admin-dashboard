@@ -7,8 +7,22 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { getFullUri } from "@/utils/get-full-uri";
 
-export default function ItemsPage() {
+interface IItem {
+  id: string;
+  title: string;
+  createdAt: string;
+}
+
+export default async function ItemsPage() {
+  const uri = getFullUri("/items");
+  const response = await fetch(uri, {
+    method: "GET",
+    cache: "no-store",
+  });
+  const items = await response.json();
+
   return (
     <div className="bg-background p-6 rounded-lg border">
       <div className="flex items-center justify-between mb-4">
@@ -26,15 +40,19 @@ export default function ItemsPage() {
         </TableHeader>
 
         <TableBody>
-          <TableRow>
-            <TableCell>Sample Item</TableCell>
-            <TableCell>2026-01-01</TableCell>
-            <TableCell className="text-right">
-              <Button size="sm" variant="outline">
-                Edit
-              </Button>
-            </TableCell>
-          </TableRow>
+          {items?.data?.map((item: IItem) => (
+            <TableRow key={item.id}>
+              <TableCell>{item.title}</TableCell>
+              <TableCell>
+                {new Date(item.createdAt).toLocaleDateString()}
+              </TableCell>
+              <TableCell className="text-right">
+                <Button variant="ghost" size="sm">
+                  Edit
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </div>
